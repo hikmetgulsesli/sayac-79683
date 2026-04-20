@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kinetic Precision - Mobile View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e1e0ff",
+                        "on-surface-variant": "#464554",
+                        "primary": "#4648d4",
+                        "on-primary-fixed": "#07006c",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-bright": "#f9f9ff",
+                        "surface-tint": "#494bd6",
+                        "on-secondary-fixed-variant": "#404178",
+                        "outline-variant": "#c7c4d7",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#bdbefe",
+                        "surface-variant": "#d8e3fb",
+                        "on-tertiary-fixed": "#301400",
+                        "secondary-fixed": "#e1e0ff",
+                        "on-secondary-container": "#494b83",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "inverse-surface": "#263143",
+                        "tertiary-container": "#b55d00",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "surface-container-highest": "#d8e3fb",
+                        "tertiary": "#904900",
+                        "on-tertiary-container": "#fffbff",
+                        "on-background": "#111c2d",
+                        "on-secondary-fixed": "#13144a",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "surface-container-high": "#dee8ff",
+                        "primary-container": "#6063ee",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "outline": "#767586",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "error": "#ba1a1a",
+                        "secondary": "#575992",
+                        "on-surface": "#111c2d",
+                        "on-primary": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "inverse-primary": "#c0c1ff",
+                        "background": "#f9f9ff",
+                        "surface-dim": "#cfdaf2",
+                        "surface-container": "#e7eeff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "1.0rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .hero-counter {
+            font-size: 5rem; /* Adjusted for mobile impact */
+            letter-spacing: -0.04em;
+        }
+        .ghost-border {
+            outline: 1px solid theme('colors.outline-variant');
+            outline-color: rgba(199, 196, 215, 0.15); /* 15% opacity */
+        }
+        .bg-radial-counter {
+            background: radial-gradient(circle at center, theme('colors.surface-container-lowest') 0%, theme('colors.surface') 100%);
+        }
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, theme('colors.primary') 0%, theme('colors.primary-container') 100%);
+        }
+        .btn-primary-glow:hover {
+            box-shadow: 0 0 0 2px theme('colors.surface-tint');
+        }
+        .ambient-shadow {
+            box-shadow: 0 16px 32px rgba(17, 28, 45, 0.04);
+        }
+        
+        /* Hide scrollbar for history list */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen relative overflow-hidden bg-background max-w-md mx-auto shadow-2xl">
+<!-- Top App Bar (Hidden on mobile per instructions, but keeping structure if needed for web view later. Here, intentionally simplified for the mobile "app" feel) -->
+<header class="flex justify-between items-center w-full px-6 py-4 z-10 sticky top-0 bg-surface/80 backdrop-blur-md">
+<div class="text-xl font-bold tracking-tighter text-on-surface font-headline">Sayac-79683</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full ghost-border">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">light_mode</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col pt-4 pb-28 px-4 overflow-y-auto no-scrollbar relative">
+<!-- Hero Counter Section -->
+<section class="flex flex-col items-center justify-center flex-grow min-h-[353px] bg-radial-counter rounded-2xl mb-8 relative ghost-border p-6 overflow-hidden">
+<!-- Asymmetric decorative elements -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary-fixed-dim/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 w-40 h-40 bg-secondary-container/20 rounded-full blur-3xl"></div>
+<h2 class="font-headline text-on-surface-variant text-lg font-medium tracking-tight mb-2 opacity-80 uppercase tracking-widest">Current Count</h2>
+<div class="hero-counter font-headline font-bold text-on-surface leading-none relative z-10 text-center w-full break-words">
+                4,289
+            </div>
+<!-- Quick Actions directly below counter -->
+<div class="flex gap-4 mt-8 w-full justify-center">
+<button class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant ghost-border transition-transform active:scale-95">
+<span class="material-symbols-outlined text-3xl">remove</span>
+</button>
+<button class="w-20 h-20 rounded-full btn-primary-gradient flex items-center justify-center text-on-primary btn-primary-glow transition-transform active:scale-105 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<button class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-tertiary ghost-border transition-transform active:scale-95">
+<span class="material-symbols-outlined text-3xl">refresh</span>
+</button>
+</div>
+</section>
+<!-- History Section (Bento Grid Style) -->
+<section class="flex flex-col gap-4">
+<div class="flex justify-between items-end mb-2 px-2">
+<h3 class="font-headline text-xl font-bold text-on-surface tracking-tight">Recent Activity</h3>
+<span class="text-sm font-body text-primary font-medium cursor-pointer">View All</span>
+</div>
+<!-- Bento Items -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Highlight Card -->
+<div class="col-span-2 bg-surface-container-lowest rounded-xl p-5 ambient-shadow flex items-center justify-between ghost-border">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">arrow_upward</span>
+</div>
+<div>
+<p class="font-body text-sm text-on-surface-variant">Today, 14:30</p>
+<p class="font-headline text-lg font-bold text-on-surface">Target Reached</p>
+</div>
+</div>
+<div class="font-headline text-2xl font-bold text-primary">+500</div>
+</div>
+<!-- Small Card 1 -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between aspect-square ghost-border">
+<div class="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-sm">schedule</span>
+</div>
+<div>
+<p class="font-headline text-2xl font-bold text-on-surface">2h 15m</p>
+<p class="font-body text-xs text-on-surface-variant mt-1">Active Session</p>
+</div>
+</div>
+<!-- Small Card 2 -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between aspect-square ghost-border">
+<div class="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+</div>
+<div>
+<p class="font-headline text-2xl font-bold text-on-surface">+12%</p>
+<p class="font-body text-xs text-on-surface-variant mt-1">vs Yesterday</p>
+</div>
+</div>
+<!-- List Item 1 -->
+<div class="col-span-2 bg-surface-container-lowest rounded-xl p-4 flex items-center justify-between ghost-border">
+<div class="flex flex-col">
+<span class="font-body text-sm font-medium text-on-surface">Manual Increment</span>
+<span class="font-body text-xs text-on-surface-variant">Yesterday, 09:15</span>
+</div>
+<span class="font-headline font-bold text-on-surface">+50</span>
+</div>
+<!-- List Item 2 (Zebra stripe via surface-container-low) -->
+<div class="col-span-2 bg-surface-container-low rounded-xl p-4 flex items-center justify-between ghost-border">
+<div class="flex flex-col">
+<span class="font-body text-sm font-medium text-on-surface">System Reset</span>
+<span class="font-body text-xs text-on-surface-variant">Mon, 00:00</span>
+</div>
+<span class="font-headline font-bold text-tertiary">0</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Component -->
+<!-- JSON Styles applied:
+         style_bg_color: bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl -> Adapted to theme colors: bg-surface/80 backdrop-blur-xl
+         style_component_shape: fixed bottom-0 w-full z-50 rounded-t-2xl
+         style_separation_logic: no-border tonal-layering
+         style_shadows_and_elevation: shadow-[0_-8px_30px_rgb(0,0,0,0.04)] -> Adapted to ambient-shadow or similar
+         style_shell_layout: fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2
+    -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 z-50 rounded-t-2xl bg-surface/80 backdrop-blur-xl shadow-[0_-8px_30px_rgba(17,28,45,0.04)] max-w-md mx-auto right-0">
+<!-- Active Tab: Counter -->
+<a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary rounded-xl px-5 py-2 scale-110 duration-200 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-['Inter'] text-[10px] font-medium">Counter</span>
+</a>
+<!-- Inactive Tab: History -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-2 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mb-1">history</span>
+<span class="font-['Inter'] text-[10px] font-medium">History</span>
+</a>
+<!-- Inactive Tab: Settings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-2 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="font-['Inter'] text-[10px] font-medium">Settings</span>
+</a>
+</nav>
+</body></html>
